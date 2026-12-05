@@ -184,12 +184,65 @@ await teste("jogador novo ganha painel pessoal nos casos que já existem", async
   assert.equal((await D.garantirPessoais()).length, 0);
 });
 
+await teste("caso do Mestre: jogadores não veem nada, nem painel pessoal é criado", async () => {
+  comoUsuario(mestre);
+  const c = await D.criarCaso("Conspiração", { modo: "mestre" });
+  assert.equal(c.paineis.length, 1);
+  const caso = D.casos(mestre).find((x) => x.id === c.id);
+  assert.deepEqual(D.acessoCaso(caso), { modo: "mestre", jogadores: [] });
+  assert.equal(D.textoAcesso(D.acessoCaso(caso)), "Só o Mestre");
+  assert.equal(D.rotuloPainel(caso.grupo, mestre), "Painel do Mestre");
+  for (const u of D.jogadores()) assert.equal(D.casos(u).some((x) => x.id === c.id), false);
+  const m = await D.criarMissao(caso, "Pista secreta");
+  await D.liberarMissao(m, "ver");
+  assert.equal(D.podeVer(m, lia), false, "missão liberada num caso do Mestre continua só do Mestre");
+  assert.equal((await D.garantirPessoais()).filter((j) => D.infoPainel(j).caso === c.id).length, 0);
+});
+
+await teste("caso para alguns jogadores: só os escolhidos veem e ganham painel", async () => {
+  comoUsuario(mestre);
+  const c = await D.criarCaso("Segredo da Lia", { modo: "alguns", jogadores: [lia.id] });
+  const caso = D.casos(mestre).find((x) => x.id === c.id);
+  assert.equal(caso.pessoais.length, 1);
+  assert.equal(D.infoPainel(caso.pessoais[0]).dono, lia.id);
+  assert.equal(D.textoAcesso(D.acessoCaso(caso)), "Lia");
+  assert.ok(D.casos(lia).some((x) => x.id === c.id));
+  assert.ok(D.podeEditar(caso.grupo, lia));
+  assert.equal(D.casos(bruno).some((x) => x.id === c.id), false);
+  const m = await D.criarMissao(caso, "Bilhete");
+  await D.liberarMissao(m, "editar");
+  assert.ok(D.podeEditar(m, lia));
+  assert.equal(D.podeVer(m, bruno), false);
+});
+
+await teste("mudar quem vê: abrir para todos, depois fechar só para o Mestre", async () => {
+  comoUsuario(mestre);
+  const id = D.casos(mestre).find((x) => x.nome === "Segredo da Lia").id;
+  const achar = () => D.casos(mestre).find((x) => x.id === id);
+  await D.definirAcesso(achar(), { modo: "todos" });
+  assert.equal(achar().pessoais.length, D.jogadores().length, "quem entrou ganha painel");
+  assert.ok(D.casos(bruno).some((x) => x.id === id));
+  assert.ok(D.podeEditar(achar().grupo, bruno));
+  const missao = achar().missoes[0];
+  assert.equal(D.modoMissao(missao), "editar");
+  assert.ok(D.podeEditar(missao, bruno), "missão liberada acompanha o caso");
+  const pBruno = achar().pessoais.find((j) => D.infoPainel(j).dono === bruno.id);
+  assert.equal(D.podeVer(pBruno, lia), false, "painel pessoal continua só do dono");
+  await D.definirAcesso(achar(), { modo: "mestre" });
+  for (const u of D.jogadores()) assert.equal(D.casos(u).some((x) => x.id === id), false);
+  assert.equal(achar().pessoais.length, D.jogadores().length, "painéis pessoais ficam guardados, só escondidos");
+  await D.definirAcesso(achar(), { modo: "alguns", jogadores: [bruno.id] });
+  assert.ok(D.podeEditar(pBruno, bruno));
+  assert.equal(D.casos(lia).some((x) => x.id === id), false);
+});
+
 await teste("renomear e apagar caso", async () => {
-  const c = D.casos(mestre)[0];
+  const c = D.casos(mestre).find((x) => x.nome === "O Farol");
   await D.renomearCaso(c, "O caso do Farol");
-  assert.equal(D.casos(mestre)[0].grupo.name, "O caso do Farol · Painel do grupo");
-  await D.apagarCaso(D.casos(mestre)[0]);
-  assert.equal(D.casos(mestre).length, 0);
+  assert.equal(D.casos(mestre).find((x) => x.id === c.id).grupo.name, "O caso do Farol · Painel do grupo");
+  const n = D.casos(mestre).length;
+  await D.apagarCaso(D.casos(mestre).find((x) => x.nome === "O caso do Farol"));
+  assert.equal(D.casos(mestre).length, n - 1);
 });
 
 console.log(`dados: ${ok} testes ok`);

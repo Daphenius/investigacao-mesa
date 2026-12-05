@@ -32,7 +32,8 @@
       "Opcoes": "Opções do caso",
       "Permissoes": "Permissões do painel aberto",
       "Renomear": "Renomear caso",
-      "SemNome": "Caso sem nome"
+      "SemNome": "Caso sem nome",
+      "Configurar": "Nome e quem vê"
     },
     "Coluna": {
       "Apagar": "Apagar coluna",
@@ -57,17 +58,25 @@
       "AvisoFormatacao": "Esta página tem formatação (imagens, listas ou tabelas). Salvar aqui troca a descrição por texto simples; para manter, edite pelo diário.",
       "Coluna": "Coluna",
       "Descricao": "Descrição",
+      "DescricaoDica": "O que os personagens sabem sobre isso…",
       "Dia": "Dia",
+      "DicaSoltar": "Arraste um ator, item, cena ou página do diário para esta janela: o nome, a imagem e o tipo são preenchidos sozinhos.",
       "EditarPista": "Editar pista",
       "EscolherImagem": "Escolher imagem",
       "Hora": "Hora",
       "Imagem": "Imagem",
       "ImagemDica": "Caminho da imagem (opcional)",
       "NovaPista": "Nova pista",
+      "Pregar": "Pregar no mural",
       "Quando": "Quando aconteceu",
       "QuandoAconteceu": "Quando aconteceu: {nome}",
+      "SemData": "Sem data: não aparece na linha do tempo.",
+      "SemTitulo": "Sem título",
+      "SolteAqui": "Assim a pista vai aparecer no mural. Solte aqui um ator, item, cena ou página.",
       "Tipo": "Tipo",
-      "Titulo": "Título"
+      "TirarImagem": "Tirar a imagem",
+      "Titulo": "Título",
+      "TituloDica": "Quem, onde ou o quê?"
     },
     "Fio": {
       "Cortar": "Cortar fio",
@@ -87,7 +96,8 @@
       "Nenhum": "Você não tem acesso a nenhum painel deste caso.",
       "Pedido": "Pedido enviado. O painel aparece quando o Mestre estiver conectado.",
       "Pedir": "Pedir meu painel",
-      "SoVer": "Só leitura"
+      "SoVer": "Só leitura",
+      "DoMestre": "Painel do Mestre"
     },
     "Pista": {
       "AbrirDiario": "Abrir no diário",
@@ -155,6 +165,27 @@
         "ver": "Jogadores veem",
         "editar": "Jogadores editam"
       }
+    },
+    "Acesso": {
+      "QuemVe": "Quem vê este caso",
+      "Todos": "Todos os jogadores",
+      "TodosDica": "Cada jogador ganha o seu painel e todos editam o do grupo.",
+      "SoMestre": "Só o Mestre",
+      "SoMestreDica": "Caso do Mestre: nenhum jogador vê. Dá para liberar depois.",
+      "Alguns": "Jogadores escolhidos",
+      "AlgunsDica": "Só os marcados abaixo veem o caso e ganham painel.",
+      "SemJogadores": "Ainda não há jogadores no mundo.",
+      "VisivelPara": "Visível para:",
+      "MudarDica": "Clique para mudar quem vê este caso",
+      "Mudou": "Agora este caso é visível para: {quem}."
+    },
+    "TipoDica": {
+      "pessoa": "Suspeito, testemunha, vítima…",
+      "local": "Onde algo aconteceu",
+      "objeto": "Arma, joia, pegada…",
+      "documento": "Carta, diário, mapa…",
+      "evento": "Algo que aconteceu",
+      "bilhete": "Teoria ou anotação solta"
     }
   }
 }

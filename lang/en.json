@@ -32,7 +32,8 @@
       "Opcoes": "Case options",
       "Permissoes": "Permissions of the open board",
       "Renomear": "Rename case",
-      "SemNome": "Untitled case"
+      "SemNome": "Untitled case",
+      "Configurar": "Name and who sees it"
     },
     "Coluna": {
       "Apagar": "Delete column",
@@ -57,17 +58,25 @@
       "AvisoFormatacao": "This page has formatting (images, lists or tables). Saving here turns the description into plain text; to keep it, edit through the journal.",
       "Coluna": "Column",
       "Descricao": "Description",
+      "DescricaoDica": "What the characters know about it…",
       "Dia": "Day",
+      "DicaSoltar": "Drag an actor, item, scene or journal page onto this window: name, image and type are filled in for you.",
       "EditarPista": "Edit clue",
       "EscolherImagem": "Choose image",
       "Hora": "Time",
       "Imagem": "Image",
       "ImagemDica": "Image path (optional)",
       "NovaPista": "New clue",
+      "Pregar": "Pin to the board",
       "Quando": "When it happened",
       "QuandoAconteceu": "When it happened: {nome}",
+      "SemData": "No date: it won't show on the timeline.",
+      "SemTitulo": "Untitled",
+      "SolteAqui": "This is how the clue will look on the board. Drop an actor, item, scene or page here.",
       "Tipo": "Type",
-      "Titulo": "Title"
+      "TirarImagem": "Remove image",
+      "Titulo": "Title",
+      "TituloDica": "Who, where or what?"
     },
     "Fio": {
       "Cortar": "Cut string",
@@ -87,7 +96,8 @@
       "Nenhum": "You don't have access to any board in this case.",
       "Pedido": "Request sent. The board appears when the GM is connected.",
       "Pedir": "Ask for my board",
-      "SoVer": "Read only"
+      "SoVer": "Read only",
+      "DoMestre": "GM board"
     },
     "Pista": {
       "AbrirDiario": "Open in journal",
@@ -155,6 +165,27 @@
         "ver": "Players view",
         "editar": "Players edit"
       }
+    },
+    "Acesso": {
+      "QuemVe": "Who sees this case",
+      "Todos": "All players",
+      "TodosDica": "Each player gets a board and everyone edits the party board.",
+      "SoMestre": "GM only",
+      "SoMestreDica": "GM case: no player sees it. You can release it later.",
+      "Alguns": "Chosen players",
+      "AlgunsDica": "Only the players checked below see the case and get a board.",
+      "SemJogadores": "There are no players in the world yet.",
+      "VisivelPara": "Visible to:",
+      "MudarDica": "Click to change who sees this case",
+      "Mudou": "This case is now visible to: {quem}."
+    },
+    "TipoDica": {
+      "pessoa": "Suspect, witness, victim…",
+      "local": "Where something happened",
+      "objeto": "Weapon, jewel, footprint…",
+      "documento": "Letter, diary, map…",
+      "evento": "Something that happened",
+      "bilhete": "Theory or loose note"
     }
   }
 }

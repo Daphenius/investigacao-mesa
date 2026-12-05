@@ -8,6 +8,10 @@
   .window-header { height: 34px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #0e0d0c; color: #e8dcc4; font-size: 14px; border-bottom: 1px solid #4a3f30; }
   .window-header .x { margin-left: auto; opacity: .6; }
   .window-content { flex: 1; min-height: 0; }
+  .ivm-previa-dialogo { position: absolute; left: 400px; top: 150px; width: 440px; margin: 0; padding: 0; color: #e8dcc4; background: #1e1b18; border: 1px solid #000; border-radius: 6px; box-shadow: 0 0 30px #000; z-index: 100; }
+  .ivm-previa-dialogo .window-content { padding: 10px 14px; }
+  .ivm-previa-dialogo input[type=text] { width: 100%; box-sizing: border-box; padding: 4px; background: #0008; color: #eee; border: 1px solid #7a6a50; border-radius: 3px; }
+  .ivm-previa-dialogo .form-footer button { width: 100%; margin-top: 10px; padding: 6px; background: #3a3128; color: #e8dcc4; border: 1px solid #7a6a50; border-radius: 3px; }
 </style></head>
 <body>
 <section id="investigacao-mesa" class="application ivm-app"><header class="window-header"><i class="fa-solid fa-magnifying-glass"></i> Investigação da Mesa<span class="x"><i class="fa-solid fa-xmark"></i></span></header><div class="window-content"></div></section>

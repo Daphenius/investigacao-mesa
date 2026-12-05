@@ -57,7 +57,7 @@ const todosPaineis = (caso) => [caso.grupo, ...caso.pessoais, ...(caso.missoes ?
 /** Nome da aba de um painel para este usuário. */
 export function rotuloPainel(j, user = game.user) {
   const info = infoPainel(j);
-  if (info?.tipo === "grupo") return T("Painel.Grupo");
+  if (info?.tipo === "grupo") return info.acesso?.modo === "mestre" ? T("Painel.DoMestre") : T("Painel.Grupo");
   if (info?.tipo === "missao") return info.titulo || T("Missao.Missao");
   if (info?.dono === user.id) return T("Painel.Meu");
   return nomeDono(j);
@@ -102,6 +102,51 @@ export function pistas(j) {
   return lista.sort((a, b) => a.ordem - b.ordem);
 }
 
+/* ---------------- quem vê o caso ----------------
+ * acesso = { modo: "todos" | "mestre" | "alguns", jogadores: [ids] }. Fica no painel do grupo.
+ * "todos": todos os jogadores têm painel e editam o do grupo. "mestre": só o Mestre vê o caso.
+ * "alguns": só os jogadores escolhidos. Tudo vira permissão nativa dos diários do caso. */
+
+export function acessoCaso(caso) {
+  const a = infoPainel(caso?.grupo)?.acesso;
+  if (a?.modo === "mestre") return { modo: "mestre", jogadores: [] };
+  if (a?.modo === "alguns") return { modo: "alguns", jogadores: (a.jogadores ?? []).filter((id) => game.users?.get?.(id)) };
+  return { modo: "todos", jogadores: [] };
+}
+/** Jogadores que entram no caso. */
+export function membros(caso, acesso = acessoCaso(caso)) {
+  if (acesso.modo === "mestre") return [];
+  if (acesso.modo === "alguns") return jogadores().filter((u) => acesso.jogadores.includes(u.id));
+  return jogadores();
+}
+/** Texto curto de quem vê: "Todos os jogadores", "Só o Mestre" ou "Lia, Bruno". */
+export function textoAcesso(acesso) {
+  if (acesso.modo === "mestre") return T("Acesso.SoMestre");
+  if (acesso.modo === "todos") return T("Acesso.Todos");
+  const nomes = acesso.jogadores.map((id) => game.users?.get?.(id)?.name).filter(Boolean);
+  return nomes.length ? nomes.join(", ") : T("Acesso.SoMestre");
+}
+/** Permissões nativas de um painel do caso conforme o acesso. nivel = o que os membros ganham. */
+function ownershipPara(acesso, nivel, dono = null) {
+  const own = { default: NIVEL().NONE };
+  for (const u of jogadores()) own[u.id] = NIVEL().NONE;
+  if (dono) { own[dono] = acesso.modo === "mestre" || (acesso.modo === "alguns" && !acesso.jogadores.includes(dono)) ? NIVEL().NONE : NIVEL().OWNER; return own; }
+  if (acesso.modo === "todos") { own.default = nivel; for (const u of jogadores()) own[u.id] = nivel; return own; }
+  if (acesso.modo === "alguns") for (const id of acesso.jogadores) own[id] = nivel;
+  return own;
+}
+const nivelMissao = (modo) => (modo === "editar" ? NIVEL().OWNER : modo === "ver" ? NIVEL().OBSERVER : NIVEL().NONE);
+
+/** Muda quem vê o caso: painel do grupo, painéis pessoais e missões acompanham. Cria os painéis que faltarem. */
+export async function definirAcesso(caso, acesso) {
+  if (!game.user.isGM || !caso?.grupo) return;
+  const a = acesso?.modo === "mestre" ? { modo: "mestre", jogadores: [] } : acesso?.modo === "alguns" ? { modo: "alguns", jogadores: [...new Set(acesso.jogadores ?? [])] } : { modo: "todos", jogadores: [] };
+  await caso.grupo.update({ ownership: ownershipPara(a, NIVEL().OWNER), [`flags.${MOD}.painel.acesso`]: a });
+  for (const j of caso.pessoais) await j.update({ ownership: ownershipPara(a, NIVEL().OWNER, infoPainel(j).dono) });
+  for (const j of caso.missoes ?? []) await j.update({ ownership: ownershipPara(a, nivelMissao(modoMissao(j))) });
+  await garantirPessoais();
+}
+
 /* ---------------- casos e painéis (Mestre) ---------------- */
 
 async function pastaRaiz() {
@@ -110,28 +155,27 @@ async function pastaRaiz() {
   return classe("Folder").create({ name: T("Modulo.Nome"), type: "JournalEntry", color: "#6b4a2b", flags: { [MOD]: { raiz: true } } });
 }
 
-function dadosPainel({ caso, nomeCaso, tipo, dono, pasta }) {
+function dadosPainel({ caso, nomeCaso, tipo, dono, pasta, acesso = { modo: "todos", jogadores: [] } }) {
   const usuario = dono ? game.users.get(dono) : null;
   const nome = tipo === "grupo" ? `${nomeCaso} · ${T("Painel.Grupo")}` : `${nomeCaso} · ${usuario?.name ?? "?"}`;
-  const ownership = tipo === "grupo" ? { default: NIVEL().OWNER } : { default: NIVEL().NONE, [dono]: NIVEL().OWNER };
-  return {
-    name: nome, folder: pasta?.id ?? null, ownership,
-    flags: { [MOD]: { painel: { caso, nomeCaso, tipo, dono: dono ?? null, nomeDono: usuario?.name ?? null }, colunas: colunas(null), fios: {} } }
-  };
+  const ownership = tipo === "grupo" ? ownershipPara(acesso, NIVEL().OWNER) : ownershipPara(acesso, NIVEL().OWNER, dono);
+  const painel = { caso, nomeCaso, tipo, dono: dono ?? null, nomeDono: usuario?.name ?? null };
+  if (tipo === "grupo") painel.acesso = acesso;
+  return { name: nome, folder: pasta?.id ?? null, ownership, flags: { [MOD]: { painel, colunas: colunas(null), fios: {} } } };
 }
 
 /** Jogadores que ganham painel pessoal: todos que não são Mestre. */
 export const jogadores = () => (game.users ?? []).filter((u) => !u.isGM);
 
-/** Cria um caso: pasta, painel do grupo e um painel pessoal para cada jogador. */
-export async function criarCaso(nome) {
+/** Cria um caso: pasta, painel do grupo e um painel pessoal para cada jogador que vê o caso. */
+export async function criarCaso(nome, acesso = { modo: "todos", jogadores: [] }) {
   if (!game.user.isGM) throw new Error("Só o Mestre cria casos.");
   const nomeCaso = String(nome ?? "").trim() || T("Caso.SemNome");
   const raiz = await pastaRaiz();
   const caso = novoId();
   const pasta = await classe("Folder").create({ name: nomeCaso, type: "JournalEntry", folder: raiz.id, flags: { [MOD]: { caso } } });
-  const lista = [dadosPainel({ caso, nomeCaso, tipo: "grupo", pasta })];
-  for (const u of jogadores()) lista.push(dadosPainel({ caso, nomeCaso, tipo: "pessoal", dono: u.id, pasta }));
+  const lista = [dadosPainel({ caso, nomeCaso, tipo: "grupo", pasta, acesso })];
+  for (const u of membros(null, acesso)) lista.push(dadosPainel({ caso, nomeCaso, tipo: "pessoal", dono: u.id, pasta, acesso }));
   const JE = classe("JournalEntry");
   const criados = JE.createDocuments ? await JE.createDocuments(lista) : await Promise.all(lista.map((d) => JE.create(d)));
   return { id: caso, pasta, paineis: criados };
@@ -143,9 +187,10 @@ export async function garantirPessoais() {
   const faltam = [];
   for (const c of casos(game.user)) {
     if (!c.grupo) continue;
-    for (const u of jogadores()) {
+    const acesso = acessoCaso(c);
+    for (const u of membros(c, acesso)) {
       if (c.pessoais.some((j) => infoPainel(j).dono === u.id)) continue;
-      faltam.push(dadosPainel({ caso: c.id, nomeCaso: c.nome, tipo: "pessoal", dono: u.id, pasta: c.pasta }));
+      faltam.push(dadosPainel({ caso: c.id, nomeCaso: c.nome, tipo: "pessoal", dono: u.id, pasta: c.pasta, acesso }));
     }
   }
   if (!faltam.length) return [];
@@ -181,6 +226,8 @@ export async function apagarCaso(caso) {
 
 export const MODOS_MISSAO = ["oculta", "ver", "editar"];
 export function modoMissao(j) {
+  const m = infoPainel(j)?.modo;
+  if (MODOS_MISSAO.includes(m)) return m;
   const n = Number(j?.ownership?.default ?? 0);
   return n >= NIVEL().OWNER ? "editar" : n >= NIVEL().OBSERVER ? "ver" : "oculta";
 }
@@ -188,15 +235,15 @@ export async function criarMissao(caso, titulo) {
   if (!game.user.isGM || !caso) return null;
   const t = String(titulo ?? "").trim() || T("Missao.SemNome");
   const [j] = await classe("JournalEntry").createDocuments([{
-    name: `${caso.nome} · ${T("Missao.Missao")}: ${t}`, folder: caso.pasta?.id ?? null, ownership: { default: NIVEL().NONE },
-    flags: { [MOD]: { painel: { caso: caso.id, nomeCaso: caso.nome, tipo: "missao", titulo: t, criada: Date.now() }, colunas: colunas(null), fios: {} } }
+    name: `${caso.nome} · ${T("Missao.Missao")}: ${t}`, folder: caso.pasta?.id ?? null, ownership: ownershipPara(acessoCaso(caso), NIVEL().NONE),
+    flags: { [MOD]: { painel: { caso: caso.id, nomeCaso: caso.nome, tipo: "missao", titulo: t, criada: Date.now(), modo: "oculta" }, colunas: colunas(null), fios: {} } }
   }]);
   return j;
 }
 export async function liberarMissao(j, modo) {
-  if (!game.user.isGM || infoPainel(j)?.tipo !== "missao") return;
-  const nivel = modo === "editar" ? NIVEL().OWNER : modo === "ver" ? NIVEL().OBSERVER : NIVEL().NONE;
-  return j.update({ "ownership.default": nivel });
+  if (!game.user.isGM || infoPainel(j)?.tipo !== "missao" || !MODOS_MISSAO.includes(modo)) return;
+  const caso = casos(game.user).find((c) => c.id === infoPainel(j).caso);
+  return j.update({ ownership: ownershipPara(acessoCaso(caso), nivelMissao(modo)), [`flags.${MOD}.painel.modo`]: modo });
 }
 export async function renomearMissao(j, titulo) {
   const t = String(titulo ?? "").trim();
