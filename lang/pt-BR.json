@@ -1,0 +1,160 @@
+{
+  "IVM": {
+    "Modulo": {
+      "Nome": "Investigação da Mesa"
+    },
+    "Config": {
+      "BotaoBarra": "Botão na barra da cena",
+      "BotaoBarraDica": "Mostra a lupa da Investigação da Mesa nas ferramentas de token, para todos os jogadores.",
+      "BotaoDiarios": "Botão na aba de Diários",
+      "BotaoDiariosDica": "Mostra o botão Investigação da Mesa no topo da aba de Diários.",
+      "Atalho": "Abrir a Investigação da Mesa"
+    },
+    "Aviso": {
+      "DataInvalida": "Essa data não existe no calendário do mundo.",
+      "LinkSumiu": "O documento ligado a esta pista não existe mais.",
+      "NaoViraPista": "Isso não vira pista. Solte um Ator, Item, Cena ou página de diário.",
+      "SemCalendario": "O mundo não tem calendário para datar pistas."
+    },
+    "Barra": {
+      "Pista": "Pista",
+      "Bilhete": "Bilhete"
+    },
+    "Caso": {
+      "Apagar": "Apagar caso",
+      "ApagarConfirma": "Apagar o caso \"{nome}\" com todos os painéis e pistas? Não dá para desfazer.",
+      "Criar": "Criar",
+      "Escolher": "Caso",
+      "NenhumJogador": "O Mestre ainda não abriu nenhum caso.",
+      "NenhumMestre": "Nenhum caso ainda. Crie o primeiro: cada jogador ganha o seu painel e o grupo ganha um painel compartilhado.",
+      "Nome": "Nome do caso",
+      "Novo": "Novo caso",
+      "Opcoes": "Opções do caso",
+      "Permissoes": "Permissões do painel aberto",
+      "Renomear": "Renomear caso",
+      "SemNome": "Caso sem nome"
+    },
+    "Coluna": {
+      "Apagar": "Apagar coluna",
+      "ApagarConfirma": "Apagar a coluna \"{nome}\"? As pistas dela vão para a primeira coluna.",
+      "Cor": "Cor",
+      "Direita": "Mover para a direita",
+      "Editar": "Nome e cor",
+      "Esquerda": "Mover para a esquerda",
+      "Nome": "Nome",
+      "Nova": "Nova coluna",
+      "Suspeitos": "Suspeitos",
+      "Locais": "Locais",
+      "Evidencias": "Evidências",
+      "Teorias": "Teorias"
+    },
+    "Comum": {
+      "Salvar": "Salvar"
+    },
+    "Dialogo": {
+      "AgoraNoJogo": "Agora no jogo",
+      "Ano": "Ano",
+      "AvisoFormatacao": "Esta página tem formatação (imagens, listas ou tabelas). Salvar aqui troca a descrição por texto simples; para manter, edite pelo diário.",
+      "Coluna": "Coluna",
+      "Descricao": "Descrição",
+      "Dia": "Dia",
+      "EditarPista": "Editar pista",
+      "EscolherImagem": "Escolher imagem",
+      "Hora": "Hora",
+      "Imagem": "Imagem",
+      "ImagemDica": "Caminho da imagem (opcional)",
+      "NovaPista": "Nova pista",
+      "Quando": "Quando aconteceu",
+      "QuandoAconteceu": "Quando aconteceu: {nome}",
+      "Tipo": "Tipo",
+      "Titulo": "Título"
+    },
+    "Fio": {
+      "Cortar": "Cortar fio",
+      "Escrever": "Escrever no fio",
+      "JaExiste": "Essas pistas já estão ligadas.",
+      "Texto": "Texto do fio"
+    },
+    "Mural": {
+      "Afastar": "Afastar (Ctrl + rodinha)",
+      "Aproximar": "Aproximar (Ctrl + rodinha)",
+      "PuxarFio": "Arraste até outra pista para ligar com um fio",
+      "Vazio": "Mural vazio. Crie uma pista ou solte aqui um Ator, Item, Cena ou página de diário."
+    },
+    "Painel": {
+      "Grupo": "Painel do grupo",
+      "Meu": "Meu painel",
+      "Nenhum": "Você não tem acesso a nenhum painel deste caso.",
+      "Pedido": "Pedido enviado. O painel aparece quando o Mestre estiver conectado.",
+      "Pedir": "Pedir meu painel",
+      "SoVer": "Só leitura"
+    },
+    "Pista": {
+      "AbrirDiario": "Abrir no diário",
+      "AbrirLink": "Abrir o que está ligado",
+      "Apagar": "Apagar pista",
+      "ApagarConfirma": "Apagar a pista \"{nome}\" e os fios dela?",
+      "ColocadaPor": "Colocada por {nome}",
+      "Copiada": "\"{nome}\" copiada.",
+      "CopiarGrupo": "Copiar para o painel do grupo",
+      "CopiarMeu": "Copiar para o meu painel",
+      "DefinirData": "Definir data",
+      "Editar": "Editar",
+      "Entregar": "Entregar a {nome}",
+      "NovaPista": "Nova pista",
+      "NovoBilhete": "Bilhete",
+      "TemLink": "Ligada a um documento",
+      "TirarData": "Tirar da linha do tempo",
+      "VerImagem": "Ver imagem"
+    },
+    "Tempo": {
+      "DiaDeMesDeAno": "{dia} de {mes} de {ano}",
+      "DiaN": "Dia {n}",
+      "Dica": "Arraste uma pista daqui para a linha (ou use o botão direito, Definir data) para dizer quando aconteceu.",
+      "HojeNoJogo": "hoje no jogo",
+      "SemData": "Sem data ainda",
+      "SemHora": "no dia",
+      "Vazio": "Nenhuma pista com data ainda."
+    },
+    "Tipo": {
+      "pessoa": "Pessoa",
+      "local": "Local",
+      "objeto": "Objeto",
+      "documento": "Documento",
+      "evento": "Evento",
+      "bilhete": "Bilhete"
+    },
+    "Vista": {
+      "mural": "Mural",
+      "tempo": "Linha do tempo",
+      "colunas": "Colunas"
+    },
+    "Envio": {
+      "Enviar": "Enviar ao painel do grupo",
+      "JaEsta": "Já enviada",
+      "CopiarPara": "Copiar para: {nome}",
+      "MoverPara": "Mover para: {nome}",
+      "Movida": "\"{nome}\" movida.",
+      "JaEstaEm": "Já está em: {nome}",
+      "CopiarDaMissao": "Copiar para o meu painel ou o do grupo"
+    },
+    "Missao": {
+      "Missao": "Missão",
+      "SemNome": "Missão sem nome",
+      "Nova": "Nova missão",
+      "Nome": "Nome da missão",
+      "Renomear": "Renomear missão",
+      "Apagar": "Apagar missão",
+      "ApagarConfirma": "Apagar o painel da missão \"{nome}\" com todas as pistas dele? Não dá para desfazer.",
+      "CriadaEscondida": "Missão criada escondida. Coloque as pistas e libere quando quiser.",
+      "EscondidaDica": "Escondida: os jogadores ainda não veem",
+      "LiberarDica": "Quem vê este painel de missão",
+      "Liberada": "Nova missão na investigação: {nome}",
+      "Modo": {
+        "oculta": "Escondida",
+        "ver": "Jogadores veem",
+        "editar": "Jogadores editam"
+      }
+    }
+  }
+}

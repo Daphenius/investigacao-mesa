@@ -1,0 +1,52 @@
+{
+  "id": "investigacao-mesa",
+  "title": "Investigação da Mesa",
+  "description": "Painel de investigação para os jogadores: as mesmas pistas em três vistas (mural de cortiça com fios, linha do tempo e colunas). Cada jogador tem o seu painel e o grupo tem um painel compartilhado que todos editam ao mesmo tempo. Tudo em diários nativos do Foundry: cada painel é um diário e cada pista é uma página. Solte um Ator, Item, Cena ou página de diário para virar pista com imagem e link.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Daphenius",
+      "url": "https://github.com/Daphenius"
+    }
+  ],
+  "url": "https://github.com/Daphenius/investigacao-mesa",
+  "manifest": "https://github.com/Daphenius/investigacao-mesa/releases/latest/download/module.json",
+  "download": "https://github.com/Daphenius/investigacao-mesa/releases/download/v0.1.0/investigacao-mesa.zip",
+  "license": "https://github.com/Daphenius/investigacao-mesa/blob/main/LICENSE",
+  "readme": "https://github.com/Daphenius/investigacao-mesa/blob/main/README.md",
+  "changelog": "https://github.com/Daphenius/investigacao-mesa/blob/main/CHANGELOG.md",
+  "bugs": "https://github.com/Daphenius/investigacao-mesa/issues",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.370"
+  },
+  "relationships": {
+    "recommends": [
+      {
+        "id": "calendario-mesa",
+        "type": "module",
+        "reason": "A linha do tempo usa os meses e as datas do Calendário da Mesa."
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/investigacao.js"
+  ],
+  "styles": [
+    "styles/investigacao.css"
+  ],
+  "socket": true,
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "flags": {}
+}
