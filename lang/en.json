@@ -1,0 +1,160 @@
+{
+  "IVM": {
+    "Modulo": {
+      "Nome": "Investigação da Mesa"
+    },
+    "Config": {
+      "BotaoBarra": "Scene controls button",
+      "BotaoBarraDica": "Shows the Investigação da Mesa magnifying glass in the token tools, for every player.",
+      "BotaoDiarios": "Journal tab button",
+      "BotaoDiariosDica": "Shows the Investigação da Mesa button at the top of the Journal tab.",
+      "Atalho": "Open Investigação da Mesa"
+    },
+    "Aviso": {
+      "DataInvalida": "That date does not exist in the world calendar.",
+      "LinkSumiu": "The document linked to this clue no longer exists.",
+      "NaoViraPista": "That can't become a clue. Drop an Actor, Item, Scene or journal page.",
+      "SemCalendario": "The world has no calendar to date clues."
+    },
+    "Barra": {
+      "Pista": "Clue",
+      "Bilhete": "Note"
+    },
+    "Caso": {
+      "Apagar": "Delete case",
+      "ApagarConfirma": "Delete the case \"{nome}\" with all its boards and clues? This can't be undone.",
+      "Criar": "Create",
+      "Escolher": "Case",
+      "NenhumJogador": "The GM hasn't opened any case yet.",
+      "NenhumMestre": "No cases yet. Create the first one: each player gets a personal board and the party gets a shared board.",
+      "Nome": "Case name",
+      "Novo": "New case",
+      "Opcoes": "Case options",
+      "Permissoes": "Permissions of the open board",
+      "Renomear": "Rename case",
+      "SemNome": "Untitled case"
+    },
+    "Coluna": {
+      "Apagar": "Delete column",
+      "ApagarConfirma": "Delete the column \"{nome}\"? Its clues move to the first column.",
+      "Cor": "Color",
+      "Direita": "Move right",
+      "Editar": "Name and color",
+      "Esquerda": "Move left",
+      "Nome": "Name",
+      "Nova": "New column",
+      "Suspeitos": "Suspects",
+      "Locais": "Places",
+      "Evidencias": "Evidence",
+      "Teorias": "Theories"
+    },
+    "Comum": {
+      "Salvar": "Save"
+    },
+    "Dialogo": {
+      "AgoraNoJogo": "Now in game",
+      "Ano": "Year",
+      "AvisoFormatacao": "This page has formatting (images, lists or tables). Saving here turns the description into plain text; to keep it, edit through the journal.",
+      "Coluna": "Column",
+      "Descricao": "Description",
+      "Dia": "Day",
+      "EditarPista": "Edit clue",
+      "EscolherImagem": "Choose image",
+      "Hora": "Time",
+      "Imagem": "Image",
+      "ImagemDica": "Image path (optional)",
+      "NovaPista": "New clue",
+      "Quando": "When it happened",
+      "QuandoAconteceu": "When it happened: {nome}",
+      "Tipo": "Type",
+      "Titulo": "Title"
+    },
+    "Fio": {
+      "Cortar": "Cut string",
+      "Escrever": "Write on string",
+      "JaExiste": "Those clues are already linked.",
+      "Texto": "String text"
+    },
+    "Mural": {
+      "Afastar": "Zoom out (Ctrl + wheel)",
+      "Aproximar": "Zoom in (Ctrl + wheel)",
+      "PuxarFio": "Drag to another clue to link them with a string",
+      "Vazio": "Empty board. Create a clue or drop an Actor, Item, Scene or journal page here."
+    },
+    "Painel": {
+      "Grupo": "Party board",
+      "Meu": "My board",
+      "Nenhum": "You don't have access to any board in this case.",
+      "Pedido": "Request sent. The board appears when the GM is connected.",
+      "Pedir": "Ask for my board",
+      "SoVer": "Read only"
+    },
+    "Pista": {
+      "AbrirDiario": "Open in journal",
+      "AbrirLink": "Open linked document",
+      "Apagar": "Delete clue",
+      "ApagarConfirma": "Delete the clue \"{nome}\" and its strings?",
+      "ColocadaPor": "Added by {nome}",
+      "Copiada": "\"{nome}\" copied.",
+      "CopiarGrupo": "Copy to party board",
+      "CopiarMeu": "Copy to my board",
+      "DefinirData": "Set date",
+      "Editar": "Edit",
+      "Entregar": "Give to {nome}",
+      "NovaPista": "New clue",
+      "NovoBilhete": "Note",
+      "TemLink": "Linked to a document",
+      "TirarData": "Remove from timeline",
+      "VerImagem": "Show image"
+    },
+    "Tempo": {
+      "DiaDeMesDeAno": "{mes} {dia}, {ano}",
+      "DiaN": "Day {n}",
+      "Dica": "Drag a clue from here onto the line (or right-click, Set date) to say when it happened.",
+      "HojeNoJogo": "today in game",
+      "SemData": "No date yet",
+      "SemHora": "that day",
+      "Vazio": "No dated clues yet."
+    },
+    "Tipo": {
+      "pessoa": "Person",
+      "local": "Place",
+      "objeto": "Object",
+      "documento": "Document",
+      "evento": "Event",
+      "bilhete": "Note"
+    },
+    "Vista": {
+      "mural": "Board",
+      "tempo": "Timeline",
+      "colunas": "Columns"
+    },
+    "Envio": {
+      "Enviar": "Send to party board",
+      "JaEsta": "Already sent",
+      "CopiarPara": "Copy to: {nome}",
+      "MoverPara": "Move to: {nome}",
+      "Movida": "\"{nome}\" moved.",
+      "JaEstaEm": "Already on: {nome}",
+      "CopiarDaMissao": "Copy to my board or the party board"
+    },
+    "Missao": {
+      "Missao": "Mission",
+      "SemNome": "Untitled mission",
+      "Nova": "New mission",
+      "Nome": "Mission name",
+      "Renomear": "Rename mission",
+      "Apagar": "Delete mission",
+      "ApagarConfirma": "Delete the mission board \"{nome}\" with all its clues? This can't be undone.",
+      "CriadaEscondida": "Mission created hidden. Add the clues and release it when you want.",
+      "EscondidaDica": "Hidden: players can't see it yet",
+      "LiberarDica": "Who sees this mission board",
+      "Liberada": "New mission in the investigation: {nome}",
+      "Modo": {
+        "oculta": "Hidden",
+        "ver": "Players view",
+        "editar": "Players edit"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Prévia — Investigação da Mesa</title>
+<link rel="stylesheet" href="/fa/css/all.min.css">
+<link rel="stylesheet" href="/styles/investigacao.css">
+<style>
+  body { margin: 0; width: 1280px; height: 820px; background: radial-gradient(circle at 30% 20%, #3a4a3a, #1a1f1a 70%); font-family: "Signika", "DejaVu Sans", sans-serif; overflow: hidden; }
+  #investigacao-mesa { position: absolute; left: 20px; top: 20px; width: 1240px; height: 780px; display: flex; flex-direction: column; background: #1e1b18; border: 1px solid #000; border-radius: 6px; box-shadow: 0 0 24px #000c; overflow: hidden; }
+  .window-header { height: 34px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #0e0d0c; color: #e8dcc4; font-size: 14px; border-bottom: 1px solid #4a3f30; }
+  .window-header .x { margin-left: auto; opacity: .6; }
+  .window-content { flex: 1; min-height: 0; }
+</style></head>
+<body>
+<section id="investigacao-mesa" class="application ivm-app"><header class="window-header"><i class="fa-solid fa-magnifying-glass"></i> Investigação da Mesa<span class="x"><i class="fa-solid fa-xmark"></i></span></header><div class="window-content"></div></section>
+<script type="module" src="/tools/previa.mjs"></script>
+</body></html>

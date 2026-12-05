@@ -1,0 +1,10 @@
+{
+  "name": "investigacao-mesa",
+  "private": true,
+  "type": "module",
+  "description": "Investigação da Mesa — módulo para Foundry VTT. Este arquivo só serve para rodar os testes (npm test) e as prévias; o módulo não tem dependências.",
+  "scripts": {
+    "test": "node tests/dados.test.mjs",
+    "previa": "node tools/fotografar.mjs docs 2"
+  }
+}
