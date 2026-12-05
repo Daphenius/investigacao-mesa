@@ -4,7 +4,10 @@
  * e os ganchos de documento (investigacao.js) redesenham a janela de todo mundo. */
 import * as D from "./dados.js";
 import { MOD, T, esc } from "./nucleo.js";
-import { editarColuna, editarData, editarPista, confirmar, pedirTexto } from "./dialogos.js";
+import { editarCaso, editarColuna, editarData, editarPista, confirmar, pedirTexto } from "./dialogos.js";
+
+/** Para a janela de criar pista: documento solto nela (uuid) → dados da pista. */
+const docParaPista = async (uuid) => D.pistaDeDocumento(await fromUuid(uuid).catch(() => null));
 import { Tempo } from "./tempo.js";
 import { htmlColunas, htmlLinhaDoTempo, htmlMural, pino } from "./vistas.js";
 
@@ -111,7 +114,14 @@ export class JanelaInvestigacao extends ApplicationV2 {
     const editavel = D.podeEditar(painel);
     const gm = game.user.isGM;
 
-    const opcoesCaso = lista.map((c) => `<option value="${c.id}"${c === caso ? " selected" : ""}>${esc(c.nome)}</option>`).join("");
+    const opcoesCaso = lista.map((c) => {
+      const a = D.acessoCaso(c);
+      const marca = gm && a.modo === "mestre" ? ` · ${T("Acesso.SoMestre")}` : gm && a.modo === "alguns" ? ` · ${D.textoAcesso(a)}` : "";
+      return `<option value="${c.id}"${c.id === caso?.id ? " selected" : ""}>${esc(c.nome + marca)}</option>`;
+    }).join("");
+    const acesso = caso ? D.acessoCaso(caso) : null;
+    const iconeAcesso = { todos: "fa-users", mestre: "fa-user-lock", alguns: "fa-user-check" };
+    const seloAcesso = acesso ? `<${gm ? "button type=\"button\" data-acao=\"acesso\"" : "span"} class="ivm-acesso ivm-acesso-${acesso.modo}" data-tooltip="${esc(gm ? T("Acesso.MudarDica") : T("Acesso.QuemVe"))}"><i class="fa-solid ${iconeAcesso[acesso.modo]}"></i> <span>${esc(acesso.modo === "alguns" ? `${T("Acesso.VisivelPara")} ${D.textoAcesso(acesso)}` : D.textoAcesso(acesso))}</span></${gm ? "button" : "span"}>` : "";
     const abas = D.paineisDoCaso(caso).map((j) => {
       const info = D.infoPainel(j);
       const icone = info.tipo === "grupo" ? "fa-solid fa-users" : info.tipo === "missao" ? "fa-solid fa-scroll" : info.dono === game.user.id ? "fa-solid fa-user-secret" : "fa-solid fa-user";
@@ -123,6 +133,7 @@ export class JanelaInvestigacao extends ApplicationV2 {
 
     const barra = `<nav class="ivm-barra">
       ${lista.length ? `<select class="ivm-caso" data-acao="caso" data-tooltip="${esc(T("Caso.Escolher"))}">${opcoesCaso}</select>` : ""}
+      ${seloAcesso}
       ${gm ? `<button type="button" class="ivm-botao" data-acao="menu-caso" data-tooltip="${esc(T("Caso.Opcoes"))}"><i class="fa-solid ${lista.length ? "fa-folder-tree" : "fa-folder-plus"}"></i>${lista.length ? "" : ` ${esc(T("Caso.Novo"))}`}</button>` : ""}
       <div class="ivm-abas">${abas}${semMeu ? `<button type="button" class="ivm-aba" data-acao="pedir-painel"><i class="fa-solid fa-hand"></i> ${esc(T("Painel.Pedir"))}</button>` : ""}</div>
       ${painel ? `<div class="ivm-seg">${vistas}</div>` : ""}
@@ -211,6 +222,7 @@ export class JanelaInvestigacao extends ApplicationV2 {
     if (a === "vista") { this.vista = b.dataset.vista; guardar("vista", this.vista); this._centralizar = true; return this.render(); }
     if (a === "painel") { this.painelId = b.dataset.painel; guardar("painel", this.painelId); this.selecionada = null; this._centralizar = true; return this.render(); }
     if (a === "menu-caso") return this._menuCaso(ev);
+    if (a === "acesso") return this._configurarCaso();
     if (a === "enviar") { ev.stopPropagation(); return this._menuEnviar(ev, b.dataset.pista, this._destinosEnvio()); }
     if (a === "liberar") { await D.liberarMissao(this.painel, b.dataset.modo); return; }
     if (a === "novo-caso") return this._novoCaso();
@@ -312,7 +324,7 @@ export class JanelaInvestigacao extends ApplicationV2 {
         { rotulo: T("Missao.Apagar"), icone: "fa-solid fa-trash", perigo: true, acao: async () => { const j = this.painel; if (await confirmar(T("Missao.Apagar"), T("Missao.ApagarConfirma", { nome: D.infoPainel(j).titulo }))) { await D.apagarPainel(j); this.painelId = null; this.render(); } } },
         { separador: true }
       ] : []),
-      caso && { rotulo: T("Caso.Renomear"), icone: "fa-solid fa-pen", acao: async () => { const n = await pedirTexto({ titulo: T("Caso.Renomear"), rotulo: T("Caso.Nome"), valor: caso.nome }); if (n) await D.renomearCaso(caso, n); } },
+      caso && { rotulo: T("Caso.Configurar"), icone: "fa-solid fa-pen", acao: () => this._configurarCaso() },
       caso && { rotulo: T("Caso.Permissoes"), icone: "fa-solid fa-lock", acao: () => this._permissoes() },
       caso && { separador: true },
       caso && { rotulo: T("Caso.Apagar"), icone: "fa-solid fa-trash", perigo: true, acao: async () => { if (await confirmar(T("Caso.Apagar"), T("Caso.ApagarConfirma", { nome: caso.nome }))) { await D.apagarCaso(caso); this.casoId = null; this.render(); } } }
@@ -331,10 +343,23 @@ export class JanelaInvestigacao extends ApplicationV2 {
     const j = await D.criarMissao(this.caso, nome);
     if (j) { this.painelId = j.id; guardar("painel", j.id); this._centralizar = true; this.render(); ui.notifications?.info(T("Missao.CriadaEscondida")); }
   }
+  /** Nome do caso e quem vê (Mestre). */
+  async _configurarCaso() {
+    const caso = this.caso;
+    if (!caso || !game.user.isGM) return;
+    const r = await editarCaso({ titulo: T("Caso.Configurar"), nome: caso.nome, acesso: D.acessoCaso(caso), jogadores: D.jogadores() });
+    if (!r) return;
+    if (r.nome.trim() && r.nome.trim() !== caso.nome) await D.renomearCaso(caso, r.nome);
+    const antes = D.acessoCaso(caso);
+    if (JSON.stringify(antes) !== JSON.stringify(r.acesso)) {
+      await D.definirAcesso(D.casos().find((c) => c.id === caso.id) ?? caso, r.acesso);
+      ui.notifications?.info(T("Acesso.Mudou", { quem: D.textoAcesso(r.acesso) }));
+    }
+  }
   async _novoCaso() {
-    const nome = await pedirTexto({ titulo: T("Caso.Novo"), rotulo: T("Caso.Nome"), valor: "", ok: T("Caso.Criar") });
-    if (nome === null) return;
-    const c = await D.criarCaso(nome);
+    const r = await editarCaso({ titulo: T("Caso.Novo"), jogadores: D.jogadores(), ok: T("Caso.Criar") });
+    if (!r) return;
+    const c = await D.criarCaso(r.nome, r.acesso);
     this.casoId = c.id; this.painelId = null; guardar("caso", c.id);
     this.render();
   }
@@ -356,7 +381,7 @@ export class JanelaInvestigacao extends ApplicationV2 {
     const cols = D.colunas(painel);
     const base = { titulo: "", tipo, img: "", coluna: coluna ?? null, quando: null };
     if (!base.coluna) base.coluna = cols.find((c) => c.id === (tipo === "bilhete" ? "teorias" : "suspeitos"))?.id ?? cols[0]?.id;
-    const r = await editarPista(base, { colunas: cols, nova: true });
+    const r = await editarPista(base, { colunas: cols, nova: true, fixarColuna: !!coluna, deDocumento: docParaPista });
     if (!r) return;
     const page = await D.criarPista(painel, { ...r, ...this._pontoVisivel() });
     this.selecionada = page?.id ?? null;
@@ -366,7 +391,7 @@ export class JanelaInvestigacao extends ApplicationV2 {
     const p = this._pista(id);
     if (!p) return;
     if (!D.podeEditar(this.painel)) return p.page.parent.sheet?.render(true, { pageId: p.id });
-    const r = await editarPista(p, { colunas: D.colunas(this.painel) });
+    const r = await editarPista(p, { colunas: D.colunas(this.painel), deDocumento: docParaPista });
     if (r) await D.atualizarPista(p.page, r);
   }
 

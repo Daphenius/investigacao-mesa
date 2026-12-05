@@ -40,7 +40,7 @@ class Doc {
     if (u?.isGM) return true;
     const n = typeof nivel === "string" ? { NONE: 0, LIMITED: 1, OBSERVER: 2, OWNER: 3 }[nivel] : nivel;
     const own = (this.parent ?? this)._source.ownership ?? {};
-    return Math.max(own.default ?? 0, own[u?.id] ?? 0) >= n;
+    return (own[u?.id] ?? own.default ?? 0) >= n;   // como o Foundry: o nível do usuário, se houver, vale antes do padrão
   }
   get isOwner() { return this.testUserPermission(game.user, "OWNER"); }
   async update(m) { for (const [k, v] of Object.entries(m)) setProp(this._source, k, v); this._ler(); Hooks.callAll(`update${this.documentName}`, this, m); return this; }

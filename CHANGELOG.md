@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0
+
+- **Casos do Mestre:** ao criar um caso, o Mestre escolhe quem vê: **Todos os jogadores**, **Só o Mestre** ou **Jogadores escolhidos**. Num caso do Mestre nenhum jogador vê nada (nem painéis, nem missões); com jogadores escolhidos, só os marcados veem o caso e ganham painel.
+- **Quem vê fica à mostra:** um selo colorido ao lado do nome do caso diz quem vê aquele caso (verde para todos, vermelho para só o Mestre, dourado para jogadores escolhidos). O Mestre clica nele para mudar; painéis, missões e painéis pessoais acompanham na hora. Na lista de casos do Mestre, os casos restritos mostram quem vê ao lado do nome.
+- **Janela de criar pista nova:** botões grandes com ícone para o tipo, prévia ao vivo de como a pista vai ficar no mural, botão para escolher ou tirar a imagem, data com o texto pronto ("14 de Flamerule de 1497, 15:00") e a coluna que acompanha o tipo escolhido. Solte um ator, item, cena ou página na janela para preencher nome, imagem e tipo.
+- Correção: com mais de um caso, a lista de casos mostrava sempre o primeiro nome, mesmo com outro caso aberto.
+
 ## v0.1.0
 
 Primeira versão.

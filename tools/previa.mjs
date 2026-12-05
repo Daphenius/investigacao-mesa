@@ -57,15 +57,41 @@ await D.ligar(missao, PM.sineiro.id, PM.mapa.id, "visto no porão?");
 await D.ligar(missao, PM.mapa.id, PM.gruta.id, "túnel");
 if (q.get("missao")) await D.liberarMissao(missao, q.get("missao"));
 
+/* casos com acesso restrito: ?caso=mestre (só o Mestre) ou ?caso=alguns (só a Lia) */
+const doMestre = await D.criarCaso("Conspiração na corte", { modo: "mestre" });
+const gm = doMestre.paineis[0];
+await D.criarPista(gm, { titulo: "O tesoureiro é o mandante", desc: "Os jogadores ainda não sabem.", tipo: "bilhete", x: 380, y: 160 });
+await D.criarPista(gm, { titulo: "Duque Aldren", desc: "Financia o culto em segredo.", tipo: "pessoa", x: 120, y: 90 });
+const daLia = await D.criarCaso("Carta da irmã da Lia", { modo: "alguns", jogadores: [lia.id] });
+await D.criarPista(daLia.paineis[0], { titulo: "Carta rasgada", desc: "Só a Lia recebeu.", tipo: "documento", x: 200, y: 120 });
+
 const quem = q.get("usuario") === "Mestre" ? mestre : q.get("usuario") === "Bruno" ? bruno : lia;
 comoUsuario(quem);
 localStorage.clear();
 const j = new JanelaInvestigacao();
 j.vista = q.get("vista") ?? "mural";
+j.casoId = D.infoPainel(grupo).caso;
 j.painelId = q.get("painel") === "meu" ? meuLia.id : q.get("painel") === "missao" ? missao.id : grupo.id;
+if (q.get("caso") === "mestre") { j.casoId = doMestre.id; j.painelId = gm.id; }
+if (q.get("caso") === "alguns") { j.casoId = daLia.id; j.painelId = null; }
+/* ?dialogo=1: troca o DialogV2 por uma imitação simples, só para fotografar o conteúdo do diálogo */
+if (q.get("dialogo")) foundry.applications.api.DialogV2 = class {
+  static prompt(cfg) {
+    const d = document.createElement("dialog");
+    d.className = "application dialog ivm-previa-dialogo"; d.open = true; d.style.width = `${cfg.position?.width ?? 440}px`; d.style.left = `${640 - (cfg.position?.width ?? 440) / 2}px`;
+    d.innerHTML = `<header class="window-header"><i class="${cfg.window?.icon ?? ""}"></i> ${cfg.window?.title ?? ""}</header><form class="window-content">${cfg.content}<footer class="form-footer"><button type="submit">${cfg.ok?.label ?? "OK"}</button></footer></form>`;
+    document.body.append(d);
+    cfg.render?.(new Event("render"), { element: d });
+    return new Promise((res) => d.querySelector("form").addEventListener("submit", (ev) => { ev.preventDefault(); const b = d.querySelector("button"); res(cfg.ok.callback(ev, b)); d.remove(); }));
+  }
+};
 await j.render();
+if (q.get("dialogo") === "pista") j._nova({ tipo: "pessoa" });
+if (q.get("dialogo") === "editar") j._editar(P.morwen?.id ?? D.pistas(grupo)[0].id);
+if (q.get("dialogo") === "caso") j._novoCaso();
+if (q.get("dialogo") === "acesso") { j.casoId = daLia.id; await j.render(); j._configurarCaso(); }
   await new Promise((r) => requestAnimationFrame(r));
 // os ganchos de documento redesenham a janela, como no Foundry
 for (const h of ["create", "update", "delete"]) for (const t of ["JournalEntry", "JournalEntryPage"]) Hooks.on(`${h}${t}`, () => JanelaInvestigacao.atualizar());
-window.__ivm = { D, j, grupo, P, meuLia, PL, missao };
+window.__ivm = { D, j, grupo, P, meuLia, PL, missao, doMestre, daLia, lia, bruno, mestre };
 document.body.dataset.pronto = "1";

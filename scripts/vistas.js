@@ -42,6 +42,17 @@ const iconeLink = (p) => (p.link ? `<i class="fa-solid fa-link ivm-tem-link" dat
 
 /* ---------------- mural ---------------- */
 
+/** Uma peça do mural (foto ou bilhete). Também usada na prévia da janela de criar pista. */
+export function pecaMural(p, { sel = "", envio = null, estilo = "" } = {}) {
+  if (p.tipo === "bilhete") {
+    return `<div class="ivm-peca ivm-bilhete${sel}" data-pista="${p.id}" style="${estilo}">`
+      + `<div class="ivm-bilhete-texto"><b>${esc(p.titulo)}</b>${p.desc ? ` ${esc(curto(p.desc, 140))}` : ""}</div>${botaoEnviar(p, envio)}${bolinha(p.autor, "ivm-autor-canto")}</div>`;
+  }
+  return `<div class="ivm-peca ivm-foto${sel}" data-pista="${p.id}" style="${estilo}">`
+    + `${imagem(p, "ivm-foto-imagem")}<h4>${esc(p.titulo)}${iconeLink(p)}</h4>${p.desc ? `<p>${esc(curto(p.desc, 110))}</p>` : ""}`
+    + `<div class="ivm-rodape">${etiqueta(p)}${p.quando ? `<i class="fa-solid fa-clock ivm-tem-data" data-tooltip="${esc(Tempo.textoDia(p.quando.td))} ${esc(Tempo.textoHora(p.quando.min))}"></i>` : ""}</div>${botaoEnviar(p, envio)}${bolinha(p.autor, "ivm-autor-canto")}</div>`;
+}
+
 export function htmlMural(m) {
   const { pistas, fios, zoom = 1, selecionada, envio } = m;
   const largura = Math.max(2400, ...pistas.map((p) => p.x + 500));
@@ -70,14 +81,7 @@ export function htmlMural(m) {
   let pecas = "", pinos = "";
   for (const p of pistas) {
     const r = inclinacao(p.id), sel = p.id === selecionada ? " ivm-selecionada" : "";
-    if (p.tipo === "bilhete") {
-      pecas += `<div class="ivm-peca ivm-bilhete${sel}" data-pista="${p.id}" style="left:${p.x}px;top:${p.y}px;--ivm-r:${r}deg">`
-        + `<div class="ivm-bilhete-texto"><b>${esc(p.titulo)}</b>${p.desc ? ` ${esc(curto(p.desc, 140))}` : ""}</div>${botaoEnviar(p, envio)}${bolinha(p.autor, "ivm-autor-canto")}</div>`;
-    } else {
-      pecas += `<div class="ivm-peca ivm-foto${sel}" data-pista="${p.id}" style="left:${p.x}px;top:${p.y}px;--ivm-r:${r}deg">`
-        + `${imagem(p, "ivm-foto-imagem")}<h4>${esc(p.titulo)}${iconeLink(p)}</h4>${p.desc ? `<p>${esc(curto(p.desc, 110))}</p>` : ""}`
-        + `<div class="ivm-rodape">${etiqueta(p)}${p.quando ? `<i class="fa-solid fa-clock ivm-tem-data" data-tooltip="${esc(Tempo.textoDia(p.quando.td))} ${esc(Tempo.textoHora(p.quando.min))}"></i>` : ""}</div>${botaoEnviar(p, envio)}${bolinha(p.autor, "ivm-autor-canto")}</div>`;
-    }
+    pecas += pecaMural(p, { sel, envio, estilo: `left:${p.x}px;top:${p.y}px;--ivm-r:${r}deg` });
     const pn = pino(p);
     pinos += `<span class="ivm-alfinete" data-alfinete="${p.id}" style="left:${pn.x - 8}px;top:${pn.y - 8}px;background:${corAlfinete(p.id)}" data-tooltip="${esc(T("Mural.PuxarFio"))}"></span>`;
   }
